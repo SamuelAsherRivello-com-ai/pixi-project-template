@@ -1,7 +1,6 @@
 import path from 'path';
 import { fileURLToPath } from 'url';
 import HtmlWebpackPlugin from 'html-webpack-plugin';
-import { CleanWebpackPlugin } from 'clean-webpack-plugin';
 import CopyWebpackPlugin from 'copy-webpack-plugin';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -15,6 +14,7 @@ export default (env, argv) => {
     output: {
       filename: '[name].bundle.js',
       path: path.resolve('dist'),
+      clean: isProduction,
     },
     resolve: {
       extensions: ['.ts', '.js'],
@@ -51,7 +51,6 @@ export default (env, argv) => {
           { from: 'assets', to: 'assets' },
         ],
       }),
-      ...(isProduction ? [new CleanWebpackPlugin()] : []),
     ],
     optimization: {
       splitChunks: {
