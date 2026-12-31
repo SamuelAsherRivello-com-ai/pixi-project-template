@@ -1,6 +1,6 @@
 import path from 'path';
 import { fileURLToPath } from 'url';
-import HtmlWebpackPlugin from 'html-webpack-plugin';
+import HtmlPagePlugin from './html-page-plugin.js';
 import CopyWebpackPlugin from 'copy-webpack-plugin';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -43,9 +43,7 @@ export default (env, argv) => {
       ],
     },
     plugins: [
-      new HtmlWebpackPlugin({
-        template: './public/index.html',
-      }),
+      new HtmlPagePlugin(),
       new CopyWebpackPlugin({
         patterns: [
           { from: 'assets', to: 'assets' },
